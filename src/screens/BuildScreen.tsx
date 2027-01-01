@@ -10,7 +10,7 @@ interface Props {
   onStop: () => void;
 }
 
-type Step = 'hear' | 'say' | 'sounds' | 'spell';
+type Step = 'hear' | 'sounds' | 'spell';
 
 export function BuildScreen({ story, onDone, onStop }: Props) {
   const names = Object.keys(story.words);
@@ -37,17 +37,9 @@ export function BuildScreen({ story, onDone, onStop }: Props) {
       {step === 'hear' && (
         <div className={styles.stack}>
           <p>Listen to the word.</p>
-          <button className={styles.primary} onClick={() => { speak(name, word.s); setStep('say'); }}>
+          <button className={styles.primary} onClick={() => { speak(name, word.s); setStep('sounds'); }}>
             Hear it
           </button>
-        </div>
-      )}
-
-      {step === 'say' && (
-        <div className={styles.stack}>
-          <p>Now you say the word.</p>
-          <button onClick={() => speak(name, word.s)}>Hear it again</button>
-          <button className={styles.primary} onClick={() => setStep('sounds')}>I said it</button>
         </div>
       )}
 
@@ -64,7 +56,7 @@ export function BuildScreen({ story, onDone, onStop }: Props) {
               />
             ))}
           </div>
-          <button onClick={() => speak(name)}>Hear the word</button>
+          <button onClick={() => speak(name, word.s)}>Hear it again</button>
           <button className={styles.primary} disabled={tapped < word.g.length} onClick={() => setStep('spell')}>
             Spell it
           </button>
