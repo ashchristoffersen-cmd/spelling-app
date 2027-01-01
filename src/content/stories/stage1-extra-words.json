@@ -1,0 +1,7 @@
+{
+  "night": { "g": ["n", "igh", "t"], "s": "The frogs sing all night." },
+  "train": { "g": ["t", "r", "ai", "n"], "s": "The train stops at the station." },
+  "park": { "g": ["p", "ar", "k"], "s": "We had a picnic at the park." },
+  "cloud": { "g": ["c", "l", "ou", "d"], "s": "A big grey cloud hid the sun." },
+  "bridge": { "g": ["b", "r", "i", "dge"], "s": "The truck drove over the bridge." }
+}

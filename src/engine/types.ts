@@ -1,6 +1,5 @@
 export interface Word {
   g: string[];
-  extraTiles: string[];
   s: string;
 }
 

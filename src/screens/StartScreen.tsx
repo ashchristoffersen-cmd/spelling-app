@@ -4,13 +4,13 @@ import styles from '../ui/ui.module.css';
 export function StartScreen({ title, onStart }: { title: string; onStart: () => void }) {
   const noVoice = useNoAustralianVoice();
   function start() {
-    speak('Five words first. Then the story.');
+    speak('Ten words first. Then the story.');
     onStart();
   }
   return (
     <main className={styles.screen}>
       <h1>{title}</h1>
-      <p>Five words first. Then the story.</p>
+      <p>Ten words first. Then the story.</p>
       <button className={styles.primary} onClick={start}>Start</button>
       {noVoice && (
         <p className={styles.warning}>

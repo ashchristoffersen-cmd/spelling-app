@@ -1,24 +1,24 @@
 import { useState } from 'react';
-import type { Story } from '../engine/types';
+import type { Word } from '../engine/types';
 import { speak } from '../ui/speech';
 import { SpellWord } from '../ui/SpellWord';
 import styles from '../ui/ui.module.css';
 
 interface Props {
-  story: Story;
+  words: Record<string, Word>;
   onDone: () => void;
   onStop: () => void;
 }
 
 type Step = 'hear' | 'sounds' | 'spell';
 
-export function BuildScreen({ story, onDone, onStop }: Props) {
-  const names = Object.keys(story.words);
+export function BuildScreen({ words, onDone, onStop }: Props) {
+  const names = Object.keys(words);
   const [index, setIndex] = useState(0);
   const [step, setStep] = useState<Step>('hear');
   const [tapped, setTapped] = useState(0);
   const name = names[index];
-  const word = story.words[name];
+  const word = words[name];
 
   function next() {
     if (index + 1 === names.length) return onDone();

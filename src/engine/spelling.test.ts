@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import extra from '../content/stories/stage1-extra-words.json';
 import data from '../content/stories/stage1-story.json';
 import { bareWord, praise, splitWrongly, wrongBoxes } from './spelling';
 import type { Story } from './types';
@@ -30,6 +31,15 @@ describe('spelling', () => {
 describe('stage 1 story', () => {
   it('has words whose units rebuild them', () => {
     for (const [name, word] of Object.entries(story.words)) expect(word.g.join('')).toBe(name);
+  });
+
+  it('adds five new build words whose units rebuild them', () => {
+    const names = Object.keys(extra);
+    expect(names).toHaveLength(5);
+    for (const [name, word] of Object.entries(extra)) {
+      expect(word.g.join('')).toBe(name);
+      expect(story.words[name]).toBeUndefined();
+    }
   });
 
   it('only links to pages and words that exist, three pages per play', () => {
