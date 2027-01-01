@@ -1,18 +1,13 @@
 import type { Word } from './types';
 
-/** Every tile once, in random order. `random` is injected so tests can fix it. */
-export function makeTiles(word: Word, random: () => number): string[] {
-  const tiles = [...new Set([...word.g, ...word.extraTiles])];
-  for (let i = tiles.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
-  }
-  return tiles;
+/** Positions of the boxes that do not match. Empty means correct. */
+export function wrongBoxes(attempt: string[], target: string[]): number[] {
+  return target.flatMap((unit, i) => (attempt[i] === unit ? [] : [i]));
 }
 
-/** Positions of the boxes that do not match. Empty means correct. */
-export function wrongBoxes(attempt: (string | null)[], target: string[]): number[] {
-  return target.flatMap((unit, i) => (attempt[i] === unit ? [] : [i]));
+/** The letters spell the word, but some are in the wrong sound box. */
+export function splitWrongly(attempt: string[], target: string[]): boolean {
+  return attempt.join('') === target.join('') && wrongBoxes(attempt, target).length > 0;
 }
 
 const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];

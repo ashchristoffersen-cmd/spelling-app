@@ -1,19 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import data from '../content/stories/stage1-story.json';
-import { bareWord, makeTiles, praise, wrongBoxes } from './spelling';
+import { bareWord, praise, splitWrongly, wrongBoxes } from './spelling';
 import type { Story } from './types';
 
 const story: Story = data;
 
 describe('spelling', () => {
-  it('offers every unit and distractor once', () => {
-    const tiles = makeTiles(story.words.pass, () => 0.5);
-    expect([...tiles].sort()).toEqual(['ar', 'p', 'a', 'ss', 's'].sort());
+  it('marks only the boxes that are wrong or empty', () => {
+    expect(wrongBoxes(['w', 'ay', ''], ['w', 'ai', 't'])).toEqual([1, 2]);
+    expect(wrongBoxes(['w', 'ai', 't'], ['w', 'ai', 't'])).toEqual([]);
   });
 
-  it('marks only the boxes that are wrong or empty', () => {
-    expect(wrongBoxes(['w', 'ay', null], ['w', 'ai', 't'])).toEqual([1, 2]);
-    expect(wrongBoxes(['w', 'ai', 't'], ['w', 'ai', 't'])).toEqual([]);
+  it('tells a wrong split from a wrong spelling', () => {
+    expect(splitWrongly(['p', 'as', 's'], ['p', 'a', 'ss'])).toBe(true);
+    expect(splitWrongly(['p', 'a', 'ss'], ['p', 'a', 'ss'])).toBe(false);
+    expect(splitWrongly(['p', 'a', 's'], ['p', 'a', 'ss'])).toBe(false);
   });
 
   it('praises by naming the number of sounds', () => {

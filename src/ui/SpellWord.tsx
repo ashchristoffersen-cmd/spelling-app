@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { makeTiles, praise, wrongBoxes } from '../engine/spelling';
+import { praise, splitWrongly, wrongBoxes } from '../engine/spelling';
 import type { Word } from '../engine/types';
 import { speak } from './speech';
 import styles from './ui.module.css';
@@ -10,25 +10,39 @@ interface Props {
   onDone: () => void;
 }
 
-/** Spell one word with tiles. Never shows the word before a second miss. */
+const ALPHABET = [...'abcdefghijklmnopqrstuvwxyz'];
+
+/** Spell one word letter by letter, one box per sound. Never shows the word before a second miss. */
 export function SpellWord({ name, word, onDone }: Props) {
-  const empty = () => word.g.map(() => null as string | null);
-  const [tiles] = useState(() => makeTiles(word, Math.random));
+  const empty = () => word.g.map(() => '');
   const [boxes, setBoxes] = useState(empty);
+  const [active, setActive] = useState(0);
   const [marked, setMarked] = useState<number[]>([]);
   const [misses, setMisses] = useState(0);
   const [showing, setShowing] = useState(false);
   const [correct, setCorrect] = useState(false);
+  const [wrongSplit, setWrongSplit] = useState(false);
 
-  function place(tile: string) {
-    const i = boxes.indexOf(null);
-    if (i < 0) return;
-    setBoxes(boxes.map((b, j) => (j === i ? tile : b)));
+  function edit(i: number, letters: string) {
+    setBoxes(boxes.map((b, j) => (j === i ? letters : b)));
     setMarked(marked.filter((m) => m !== i));
+    setWrongSplit(false);
   }
 
-  function clear(i: number) {
-    setBoxes(boxes.map((b, j) => (j === i ? null : b)));
+  function select(i: number) {
+    setActive(i);
+    if (marked.includes(i)) edit(i, '');
+  }
+
+  function type(letter: string) {
+    // No sound is spelled with more than four letters (as in "eigh").
+    if (boxes[active].length < 4) edit(active, boxes[active] + letter);
+  }
+
+  function erase() {
+    const i = boxes[active] || active === 0 ? active : active - 1;
+    setActive(i);
+    edit(i, boxes[i].slice(0, -1));
   }
 
   function check() {
@@ -39,6 +53,12 @@ export function SpellWord({ name, word, onDone }: Props) {
       return;
     }
     setMarked(wrong);
+    setActive(wrong[0]);
+    // Right letters in the wrong boxes is not a spelling miss.
+    if (splitWrongly(boxes, word.g)) {
+      setWrongSplit(true);
+      return;
+    }
     setMisses(misses + 1);
     if (misses >= 1) setShowing(true);
     speak(name);
@@ -47,6 +67,7 @@ export function SpellWord({ name, word, onDone }: Props) {
   function hide() {
     setShowing(false);
     setBoxes(empty());
+    setActive(0);
     setMarked([]);
     speak(name);
   }
@@ -68,15 +89,19 @@ export function SpellWord({ name, word, onDone }: Props) {
         <button onClick={() => speak(word.s)}>Hear the sentence</button>
       </div>
       <div className={styles.row}>
-        {boxes.map((unit, i) => (
+        {boxes.map((letters, i) => (
           <button
             key={i}
-            className={marked.includes(i) ? styles.boxWrong : styles.box}
-            aria-label={`Box ${i + 1}: ${unit ?? 'empty'}`}
+            className={[
+              marked.includes(i) ? styles.boxWrong : styles.box,
+              !correct && i === active ? styles.boxActive : '',
+            ].join(' ')}
+            aria-label={`Box ${i + 1}: ${letters || 'empty'}`}
+            aria-pressed={!correct && i === active}
             disabled={correct}
-            onClick={() => clear(i)}
+            onClick={() => select(i)}
           >
-            {unit}
+            {letters}
           </button>
         ))}
       </div>
@@ -87,13 +112,27 @@ export function SpellWord({ name, word, onDone }: Props) {
         </>
       ) : (
         <>
-          <div className={styles.row}>
-            {tiles.map((tile) => (
-              <button key={tile} className={styles.tile} onClick={() => place(tile)}>{tile}</button>
+          <p role="status">
+            {wrongSplit
+              ? 'Right letters. Put one sound in each box.'
+              : marked.length
+                ? 'Tap a marked box and try it again.'
+                : 'One sound in each box.'}
+          </p>
+          <div className={styles.keys}>
+            {ALPHABET.map((letter) => (
+              <button key={letter} className={styles.key} onClick={() => type(letter)}>{letter}</button>
             ))}
+            <button className={styles.wideKey} onClick={erase}>Delete</button>
+            <button
+              className={styles.wideKey}
+              disabled={active === boxes.length - 1}
+              onClick={() => select(active + 1)}
+            >
+              Next box
+            </button>
           </div>
-          <p role="status">{marked.length ? 'Tap a marked box and try it again.' : ''}</p>
-          <button className={styles.primary} disabled={boxes.includes(null)} onClick={check}>Check</button>
+          <button className={styles.primary} disabled={boxes.includes('')} onClick={check}>Check</button>
         </>
       )}
     </div>
