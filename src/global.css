@@ -1,0 +1,33 @@
+:root {
+  font-family: Andika, sans-serif;
+  font-size: 26px;
+  color: #1f2a2a;
+  background: #f7f5f0;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  min-width: 60px;
+  min-height: 60px;
+  padding: 0 24px;
+  border: 2px solid #2f4f4f;
+  border-radius: 10px;
+  background: #fff;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button:disabled {
+  opacity: 0.4;
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+.claude/
+# private: describes the child
+CLAUDE.md
+SPEC.md

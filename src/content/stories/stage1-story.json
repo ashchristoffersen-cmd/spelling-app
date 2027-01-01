@@ -1,0 +1,75 @@
+{
+  "id": "one-minute-left",
+  "title": "One Minute Left",
+  "topic": "rugby-league",
+  "band": "B",
+  "start": "p1",
+  "words": {
+    "catch": { "g": ["c", "a", "tch"], "extraTiles": ["ch", "k"], "s": "Catch the ball before it lands." },
+    "wait": { "g": ["w", "ai", "t"], "extraTiles": ["ay", "a_e"], "s": "Wait for the ball to bounce." },
+    "pass": { "g": ["p", "a", "ss"], "extraTiles": ["ar", "s"], "s": "Pass the ball to Tex." },
+    "kick": { "g": ["k", "i", "ck"], "extraTiles": ["c", "e"], "s": "Kick the ball along the grass." },
+    "step": { "g": ["s", "t", "e", "p"], "extraTiles": ["i", "b"], "s": "Step to the left, then to the right." }
+  },
+  "pages": {
+    "p1": {
+      "text": [
+        "You are the fullback for the Coast Crocs. The Rhinos are winning 14 to 12. There is one minute left. A try will win it!",
+        "A Rhino boots the ball. It goes up, up, up into the lights. Now it is coming down, right at you. You can hear big feet thumping on the grass.",
+        "What do you do?"
+      ],
+      "choices": [
+        { "word": "catch", "hint": "Grab it before it lands", "to": "p2a" },
+        { "word": "wait", "hint": "Let it bounce first", "to": "p2b" }
+      ]
+    },
+    "p2a": {
+      "text": [
+        "You jump and catch it! Thud. It sticks to your chest.",
+        "You run. One Rhino dives and misses. Another one grabs your jersey, but you pull free. You cross halfway and the crowd goes wild.",
+        "Two huge Rhinos stand in front of you. Your winger, Tex, is on your left, waving his arms. There is open grass behind the Rhinos.",
+        "What do you do?"
+      ],
+      "choices": [
+        { "word": "pass", "hint": "Give it to Tex", "to": "p3pass" },
+        { "word": "kick", "hint": "Send it along the grass", "to": "p3kick" }
+      ]
+    },
+    "p2b": {
+      "text": [
+        "You wait. Boing! The ball hops up into your hands. What luck!",
+        "You take off. Then a big white ibis walks onto the field, looking for chips. The Rhinos have to swerve around it. \"Get off, bin chicken!\" yells the ref.",
+        "You cross halfway. Only one Rhino is left. He is as big as a fridge.",
+        "What do you do?"
+      ],
+      "choices": [
+        { "word": "step", "hint": "Trick him with fast feet", "to": "p3step" },
+        { "word": "kick", "hint": "Send it along the grass", "to": "p3kick" }
+      ]
+    },
+    "p3pass": {
+      "text": [
+        "You pass the ball to Tex. It is perfect. Tex runs so fast that one of his boots falls off. He does not stop. He runs with one boot and one very smelly sock.",
+        "He dives over the line in the corner. Try! The siren goes. The Crocs win!",
+        "Tex hugs you. \"Best ball ever,\" he says. \"Now, can you help me find my boot?\""
+      ],
+      "choices": []
+    },
+    "p3kick": {
+      "text": [
+        "You kick the ball low. It skips along the grass and you chase it as fast as you can.",
+        "It hits the goal post! It spins over the line. A Rhino dives and gets a mouth full of mud. You dive too, and you slap your hand on the ball. Try!",
+        "The siren goes. The Crocs win! You are so muddy that nobody can read the number on your jersey."
+      ],
+      "choices": []
+    },
+    "p3step": {
+      "text": [
+        "You step to the left. The Rhino goes left too. You step to the right. The Rhino gets his legs in a knot and sits down with a bump.",
+        "Now there is nobody in front of you. You run the last ten metres and dive over the line. Try! The siren goes. The Crocs win!",
+        "The ibis flaps its wings. It looks very proud. It also has your mouthguard."
+      ],
+      "choices": []
+    }
+  }
+}

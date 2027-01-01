@@ -1,0 +1,103 @@
+.screen {
+  max-width: 900px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.stack p {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+button.primary {
+  background: #2f4f4f;
+  color: #fff;
+}
+
+button.tile,
+button.box,
+button.boxWrong,
+button.boxTapped {
+  min-width: 96px;
+  min-height: 96px;
+  font-size: 1.8rem;
+}
+
+button.box {
+  border-style: dashed;
+}
+
+button.box:disabled {
+  opacity: 1;
+}
+
+/* Marked by pattern and weight as well as colour. */
+button.boxWrong {
+  border: 6px double #a8460f;
+  background: #fdebd9;
+}
+
+button.boxTapped {
+  background: #cfe0da;
+}
+
+.bigWord {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.story {
+  width: 100%;
+  text-align: left;
+  font-size: 1.1rem;
+}
+
+.story p {
+  margin: 0 0 20px;
+}
+
+button.word {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+}
+
+button.word:active {
+  background: #cfe0da;
+}
+
+.warning {
+  max-width: 34em;
+  padding: 16px;
+  border: 2px solid #a8460f;
+  border-radius: 10px;
+}
